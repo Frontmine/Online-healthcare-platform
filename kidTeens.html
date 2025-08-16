@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General HealthCare Portal</title>
+    <link rel="stylesheet" href="kidsTeenz.css">
+</head>
+<body>
+   
+<body>
+    <header>
+        <h1>Welcome to General HealthCare Portal</h1>
+        <nav>
+            <ul>
+                <li><a href="kidTeens.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>🏥 HealthCare Dashboard</h1>
+                    <p>Comprehensive health monitoring & consultation system</p>
+                </div>
+                <div class="caduceus-logo">
+                    <svg width="60" height="60" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                    
+                        <path d="M20 80 Q10 70 5 85 Q15 90 30 85 Q40 75 35 90 Q45 95 55 90 Q65 80 60 95 Q70 100 80 95 Q90 85 85 100 Q95 105 100 100 L100 90 Q90 80 80 85 Q70 75 75 85 Q65 70 70 85 Q60 65 65 85 Q55 60 60 85 Q50 55 55 85 Q45 50 50 85 Q40 45 45 85 Q35 40 40 85 Q30 35 35 85 Q25 30 30 85 Q20 25 25 85 Q15 20 20 85 Z" fill="#1976d2"/>
+                        <path d="M180 80 Q190 70 195 85 Q185 90 170 85 Q160 75 165 90 Q155 95 145 90 Q135 80 140 95 Q130 100 120 95 Q110 85 115 100 Q105 105 100 100 L100 90 Q110 80 120 85 Q130 75 125 85 Q135 70 130 85 Q140 65 135 85 Q145 60 140 85 Q150 55 145 85 Q155 50 150 85 Q160 45 155 85 Q165 40 160 85 Q170 35 165 85 Q175 30 170 85 Q180 25 175 85 Q185 20 180 85 Z" fill="#1976d2"/>
+                        
+                        
+                        <rect x="97" y="40" width="6" height="220" fill="#1976d2"/>
+                        
+                        
+                        <path d="M85 100 Q70 110 85 120 Q115 130 85 140 Q70 150 85 160 Q115 170 85 180 Q70 190 85 200 Q115 210 85 220" stroke="#1976d2" stroke-width="8" fill="none"/>
+                        <path d="M115 110 Q130 120 115 130 Q85 140 115 150 Q130 160 115 170 Q85 180 115 190 Q130 200 115 210 Q85 220 115 230" stroke="#1976d2" stroke-width="8" fill="none"/>
+                        
+                        
+                        <circle cx="85" cy="95" r="8" fill="#1976d2"/>
+                        <circle cx="115" cy="105" r="8" fill="#1976d2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboardSection">
+            <div class="dashboard">
+            
+            
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">🩺</div>
+                        <h3 class="card-title">Quick Consultation</h3>
+                    </div>
+                    <p>Start a medical consultation with our specialists.</p>
+                    <div class="consultation-buttons">
+                        <button class="btn-primary" onclick="selectVisitType('new')">
+                            🆕 New Patient
+                        </button>
+                        <button class="btn-secondary" onclick="selectVisitType('return')">
+                            🔄 Returning Patient
+                        </button>
+                    </div>
+                </div>
+
+            
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <h3 class="card-title">Vital Signs Tracker</h3>
+                    </div>
+                    <p>Record and monitor vital signs.</p>
+                    <button class="btn-primary" onclick="updateVitalSigns()" style="width: 100%; margin-top: 15px;">
+                        📝 Record Vital Signs
+                    </button>
+                </div>
+
+            
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">📋</div>
+                        <h3 class="card-title">Patient History</h3>
+                    </div>
+                    <p>View previous consultations, prescriptions, and medical records.</p>
+                    <button class="btn-primary" onclick="viewPatientHistory()" style="width: 100%;">
+                        📂 View Medical History
+                    </button>
+                </div>
+
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">🚨</div>
+                        <h3 class="card-title">Emergency Services</h3>
+                    </div>
+                    <p>Quick access to emergency contacts and urgent care information.</p>
+                    <button class="btn-primary" onclick="emergencyContact()" style="width: 100%; background: linear-gradient(135deg, #dc3545, #c82333);">
+                        🚑 Emergency Contact
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="consultationSection" class="consultation-section" style="display:none;">
+            <div class="chat-header">
+                <h3 class="chat-title">💬 Patient Consultation</h3>
+                <button class="back-btn" onclick="goBackToDashboard()">
+                    🏠 Back to Dashboard
+                </button>
+            </div>
+            
+            <div class="chat-container" id="chatBox">
+                <div class="message bot-message">👨‍⚕️ Doctor: Hello! I'm here to help collect information about your symptoms.</div>
+            </div>
+
+            <div class="input-area" id="inputArea">
+                <input type="text" id="userInput" placeholder="Type your response here..." onkeypress="handleKeyPress(event)">
+                <button class="send-button" onclick="sendMessage()">Send 📤</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="kidsTeenz.js"></script>
+</body>
+</html>
